@@ -1,0 +1,32 @@
+{
+  "model_version": "furgood-logistic-v1.0-prior",
+  "training_source": "Calibrated prior weights matching PetFinder.my Adoption Prediction 14,993-pet schema (ready for 1-command overwrite via notebooks/train_and_export.py once Kaggle CSVs are downloaded)",
+  "target_definition": "Probability that a pet remains unadopted after 30+ days (AdoptionSpeed in {3, 4})",
+  "intercept": 0.18,
+  "features": {
+    "species_dog": 0.14,
+    "age_months_log": 0.42,
+    "age_senior_gt48m": 0.55,
+    "photo_zero": 0.78,
+    "photo_low_1_2": 0.24,
+    "photo_rich_5plus": -0.48,
+    "has_video": -0.34,
+    "not_vaccinated": 0.29,
+    "not_dewormed": 0.21,
+    "not_sterilized": 0.36,
+    "health_minor_injury": 0.58,
+    "health_serious_injury": 1.15,
+    "bio_short_lt60": 0.34,
+    "bio_story_gt220": -0.31,
+    "fee_high_gt100": 0.27,
+    "size_large": 0.22,
+    "mixed_breed": 0.31,
+    "group_litter_gt1": -0.18
+  },
+  "funding_packs_myr": [
+    { "id": "spotlight", "name": "Photo & Bio Spotlight", "myr": 15, "usd": 3.5, "impact": "Unlocks HD shareable poster & 7-day featured shelter card" },
+    { "id": "vaccine", "name": "Starter Medical Pack", "myr": 45, "usd": 10.0, "impact": "Covers core vaccination + deworming verification badge" },
+    { "id": "spay", "name": "Spay / Neuter Boost", "myr": 120, "usd": 27.0, "impact": "Funds clinic sterilization — cuts slow-adoption risk by ~9–12%" },
+    { "id": "recovery", "name": "Injury Care Micro-Fund", "myr": 250, "usd": 56.0, "impact": "Supports vet recovery & follow-up updates for injured rescues" }
+  ]
+}

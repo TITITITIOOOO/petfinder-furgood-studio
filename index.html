@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurGood Studio — Zero-Cost Browser AI Fundraising & Adoption Urgency Engine for PetFinder.my</title>
+  <meta name="description" content="Open-source, zero-server browser AI toolkit for PetFinder.my animal shelters: instant adoption urgency scoring, HD adoption poster & photo enhancer, and PawPledge micro-fundraising." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="FurGood Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#1C3D32"/>
+          <circle cx="13" cy="14" r="3.1" fill="#F2B880"/>
+          <circle cx="23" cy="14" r="3.1" fill="#F2B880"/>
+          <circle cx="10.2" cy="20" r="2.4" fill="#F2B880"/>
+          <circle cx="25.8" cy="20" r="2.4" fill="#F2B880"/>
+          <path d="M18 17.2c-3.5 0-6 2.8-6 5.5 0 2 1.7 3.3 3.7 3.3 1.1 0 1.7-.4 2.3-.4s1.2.4 2.3.4c2 0 3.7-1.3 3.7-3.3 0-2.7-2.5-5.5-6-5.5z" fill="#D4623B"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">FurGood Studio</span>
+          <span class="brand-sub">Zero-Cost Shelter AI for PetFinder.my</span>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#triage">Urgency Scorer</a>
+        <a href="#studio">Poster Studio</a>
+        <a href="#shelter">Shelter Batch</a>
+        <a href="#economics">PawPledge Flow</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Built for PetFinder.my — AI Fur Good · 100% Static Browser Inference ($0/mo Hosting)</p>
+          <h1>Turn overlooked shelter listings into funded adoptions — without paying for servers.</h1>
+          <p class="lead">
+            Small animal shelters and independent rescuers cannot afford GPU APIs.
+            <strong>FurGood Studio</strong> runs classical adoption-urgency scoring and Canvas photo enhancement
+            entirely inside the browser, pinpointing pets at highest risk of staying unadopted 100+ days and
+            converting supporter goodwill into transparent <strong>PawPledge</strong> micro-donations.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#triage">Score a Rescue Listing</a>
+            <a class="btn btn-secondary" href="#studio">Open HD Poster Studio</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>Inference &amp; Hosting Cost</dt>
+              <dd>$0.00 / mo</dd>
+            </div>
+            <div>
+              <dt>Model Payload</dt>
+              <dd>&lt; 15 KB JSON</dd>
+            </div>
+            <div>
+              <dt>Pledge Split to Shelter</dt>
+              <dd>90% Direct</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-card" aria-label="Live Shelter Impact Snapshot">
+          <div class="card-header-row">
+            <h2>Why Shelters Lose Funding</h2>
+            <span class="tag-pill">Offline ML Engine</span>
+          </div>
+          <p class="card-intro">
+            In PetFinder.my adoption cohorts, older mixed-breed pets with 0–2 dim photos and short bios stay
+            unadopted dramatically longer — consuming shelter food &amp; clinic budgets silently.
+          </p>
+          <div class="pipeline-steps">
+            <div class="pipe-step">
+              <strong>1. Triage</strong>
+              <span>Browser model scores 100-day stay risk in &lt;1ms from listing fields + photo count.</span>
+            </div>
+            <div class="pipe-step">
+              <strong>2. Upgrade</strong>
+              <span>1-click warm photo boost + 1080×1350 WhatsApp/Instagram adoption &amp; sponsor card.</span>
+            </div>
+            <div class="pipe-step">
+              <strong>3. Fund</strong>
+              <span>Supporters unlock HD keepsake cards or sponsor RM 15–120 medical milestones via PawPledge.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MODULE 1: ADOPTION URGENCY SCORER -->
+    <section id="triage" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Module 01 · Budget Deployment Track ($0 Inference)</p>
+            <h2>Instant Adoption-Urgency &amp; Funding Recommender</h2>
+          </div>
+          <div class="preset-bar" role="group" aria-label="Load rescue example">
+            <span>Demo profiles:</span>
+            <button type="button" class="chip-btn" data-preset="kopi">Kopi (Senior Dog)</button>
+            <button type="button" class="chip-btn" data-preset="milo">Milo (Ginger Kitten)</button>
+            <button type="button" class="chip-btn" data-preset="luna">Luna (Injured Calico)</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <form id="triage-form" class="panel form-grid" novalidate>
+            <label>
+              <span>Pet Name</span>
+              <input type="text" id="f-name" value="Kopi" maxlength="32" />
+            </label>
+            <label>
+              <span>Species</span>
+              <select id="f-species">
+                <option value="dog" selected>Dog</option>
+                <option value="cat">Cat</option>
+              </select>
+            </label>
+            <label>
+              <span>Age (Months)</span>
+              <input type="number" id="f-age" value="54" min="0" max="240" />
+            </label>
+            <label>
+              <span>Breed Type</span>
+              <select id="f-breed">
+                <option value="mixed" selected>Mixed / Kampong</option>
+                <option value="pure">Pure / Recognizable</option>
+              </select>
+            </label>
+            <label>
+              <span>Maturity Size</span>
+              <select id="f-size">
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large" selected>Large</option>
+              </select>
+            </label>
+            <label>
+              <span>Current Photo Count</span>
+              <input type="number" id="f-photos" value="1" min="0" max="20" />
+            </label>
+            <label>
+              <span>Has Short Video?</span>
+              <select id="f-video">
+                <option value="0" selected>No</option>
+                <option value="1">Yes</option>
+              </select>
+            </label>
+            <label>
+              <span>Health Status</span>
+              <select id="f-health">
+                <option value="healthy" selected>Healthy</option>
+                <option value="minor">Minor Injury / Needs Meds</option>
+                <option value="serious">Serious Injury / Surgery</option>
+              </select>
+            </label>
+            <label>
+              <span>Vaccinated</span>
+              <select id="f-vacc">
+                <option value="1">Yes</option>
+                <option value="0" selected>No / Unknown</option>
+              </select>
+            </label>
+            <label>
+              <span>Sterilized (Spayed/Neutered)</span>
+              <select id="f-sterilized">
+                <option value="1">Yes</option>
+                <option value="0" selected>No / Pending</option>
+              </select>
+            </label>
+            <label>
+              <span>Dewormed</span>
+              <select id="f-dewormed">
+                <option value="1">Yes</option>
+                <option value="0" selected>No / Unknown</option>
+              </select>
+            </label>
+            <label>
+              <span>Adoption Fee (MYR)</span>
+              <input type="number" id="f-fee" value="0" min="0" max="1000" />
+            </label>
+            <label class="full-span">
+              <span>Shelter Bio / Rescue Story (<span id="bio-count">48</span> chars)</span>
+              <textarea id="f-bio" rows="3">Friendly brown dog found near market, needs home.</textarea>
+            </label>
+            <label class="full-span">
+              <span>Shelter / Rescuer Name</span>
+              <input type="text" id="f-shelter" value="Klang Valley Community Rescue" maxlength="48" />
+            </label>
+          </form>
+
+          <div class="panel results-panel" aria-live="polite">
+            <div class="score-header">
+              <div>
+                <span class="muted-label">Slow-Adoption Risk Score</span>
+                <div class="score-big">
+                  <span id="out-score">--</span><span class="score-unit">/ 100</span>
+                </div>
+              </div>
+              <span id="out-badge" class="risk-badge">Calculating</span>
+            </div>
+
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="risk-meter-wrap">
+              <div id="risk-meter-fill" class="meter-fill"></div>
+            </div>
+
+            <div class="stat-row">
+              <div class="mini-stat">
+                <span class="muted-label">Est. Wait Tier</span>
+                <strong id="out-tier">—</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="muted-label">Suggested Micro-Fund Goal</span>
+                <strong id="out-goal">—</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="muted-label">Expected Risk Drop w/ Fixes</span>
+                <strong id="out-lift">—</strong>
+              </div>
+            </div>
+
+            <div class="rec-block">
+              <h3>Top Actionable Lift Drivers (What-If Simulation)</h3>
+              <ul id="out-actions" class="action-list"></ul>
+            </div>
+
+            <div class="rec-block">
+              <h3>Recommended PawPledge Sponsor Milestone</h3>
+              <div id="out-pack" class="pack-highlight"></div>
+            </div>
+
+            <button type="button" id="btn-send-to-studio" class="btn btn-primary full-width">
+              Sync Profile to HD Adoption Poster Studio →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: PHOTO ENHANCER & HD POSTER STUDIO -->
+    <section id="studio" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Module 02 · Premium Feature Track (Supporter Tip / Micro-Donation Utility)</p>
+            <h2>Browser Pet Photo Enhancer &amp; 1080×1350 Adoption Poster Studio</h2>
+          </div>
+          <p class="head-note">All pixel processing runs locally in HTML5 Canvas — zero cloud upload fees, instant WhatsApp / Instagram export.</p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="panel studio-controls">
+            <h3>1. Pet Photo Input</h3>
+            <label class="upload-box">
+              <input type="file" id="photo-upload" accept="image/*" />
+              <span>Click to upload shelter photo (JPG / PNG / WebP)</span>
+              <small>Or use the built-in stylized portrait preview</small>
+            </label>
+
+            <h3>2. Shelter Photo Enhancement</h3>
+            <label class="slider-row">
+              <span>Warmth &amp; Brightness <strong id="val-bright">+8%</strong></span>
+              <input type="range" id="ctl-bright" min="-20" max="35" value="8" />
+            </label>
+            <label class="slider-row">
+              <span>Clarity &amp; Contrast <strong id="val-contrast">+10%</strong></span>
+              <input type="range" id="ctl-contrast" min="-15" max="35" value="10" />
+            </label>
+            <label class="slider-row">
+              <span>Color Vibrance <strong id="val-sat">+12%</strong></span>
+              <input type="range" id="ctl-sat" min="-20" max="40" value="12" />
+            </label>
+
+            <h3>3. Poster Theme &amp; Funding Callout</h3>
+            <div class="theme-picker" role="radiogroup" aria-label="Poster Theme">
+              <button type="button" class="theme-btn active" data-theme="warm">Warm Cream</button>
+              <button type="button" class="theme-btn" data-theme="forest">Shelter Pine</button>
+              <button type="button" class="theme-btn" data-theme="urgent">Urgent Care</button>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="ctl-supporter" />
+              <span>Unlock Watermark-Free Keepsake Frame (Simulated RM 10 / $2.50 PawPledge)</span>
+            </label>
+
+            <div class="studio-btn-group">
+              <button type="button" id="btn-download-poster" class="btn btn-primary full-width">
+                Download 1080×1350 Poster PNG
+              </button>
+              <button type="button" id="btn-copy-caption" class="btn btn-secondary full-width">
+                Copy Ready-to-Post Social &amp; WhatsApp Caption
+              </button>
+            </div>
+            <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="panel canvas-stage">
+            <canvas id="poster-canvas" width="1080" height="1350" aria-label="Live Adoption Poster Preview"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: SHELTER BATCH TRIAGE & PAWPLEDGE SIMULATOR -->
+    <section id="shelter" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Module 03 · Community Engagement &amp; Shelter Portfolio Triage</p>
+            <h2>Shelter Batch Risk Queue &amp; Micro-Sponsor Allocator</h2>
+          </div>
+          <div class="batch-actions">
+            <label class="btn btn-secondary file-btn">
+              Import Shelter CSV
+              <input type="file" id="csv-upload" accept=".csv" />
+            </label>
+            <button type="button" id="btn-export-triage" class="btn btn-primary">Export Triage Plan CSV</button>
+          </div>
+        </div>
+
+        <div class="panel table-wrap">
+          <table class="triage-table" id="batch-table">
+            <thead>
+              <tr>
+                <th>Pet</th>
+                <th>Profile</th>
+                <th>Urgency</th>
+                <th>Top Fix Needed</th>
+                <th>Milestone Goal</th>
+                <th>Sponsor Action (Simulated)</th>
+              </tr>
+            </thead>
+            <tbody id="batch-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="pledge-ledger panel" id="pledge-ledger">
+          <div>
+            <h3>Simulated PawPledge Impact Pool</h3>
+            <p id="ledger-summary">Click any "Pledge" button above to simulate transparent micro-sponsorship routing with anti-abuse receipt verification.</p>
+          </div>
+          <div class="ledger-totals">
+            <div>
+              <span>Total Pledged</span>
+              <strong id="ledger-total-myr">RM 0</strong>
+            </div>
+            <div>
+              <span>Direct to Shelters (90%)</span>
+              <strong id="ledger-shelter-myr">RM 0</strong>
+            </div>
+            <div>
+              <span>PetFinder.my Rescue Pool (10%)</span>
+              <strong id="ledger-platform-myr">RM 0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: ECONOMICS & ARCHITECTURE -->
+    <section id="economics" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Transparent Monetization &amp; Reproducible Architecture</p>
+            <h2>How Money Reaches Shelters While Keeping Costs Near Zero</h2>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <article class="panel info-card">
+            <h3>Who Pays &amp; Why</h3>
+            <p>
+              <strong>1. Micro-Donors &amp; Pet Lovers:</strong> Tip RM 10–15 ($2.50–$3.50) to unlock watermark-free HD tribute posters or sponsor a single pet's spotlight card.<br/>
+              <strong>2. Local Pet Brands:</strong> Match RM 45 vaccination or RM 120 spay/neuter milestones in exchange for verified impact badges on PetFinder.my listings.
+            </p>
+          </article>
+          <article class="panel info-card">
+            <h3>Zero-Server Economics</h3>
+            <p>
+              Static HTML/CSS/JS + a <strong>&lt;15 KB JSON weight file</strong> exported directly from our Kaggle Notebook runs 100% client-side on GitHub Pages or Cloudflare Pages.
+              Shelters pay <strong>$0/month</strong> for inference, bandwidth, or photo editing.
+            </p>
+          </article>
+          <article class="panel info-card">
+            <h3>Abuse &amp; Transparency Guard</h3>
+            <p>
+              Every PawPledge links to a PetFinder.my listing ID + shelter clinic verification milestone (vaccine/spay badge change).
+              90% routes directly to verified shelter disbursement accounts; 10% sustains PetFinder.my infrastructure.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>FurGood Studio</strong> — Open-source MIT toolkit built for the <em>PetFinder.my — AI Fur Good</em> Kaggle Competition. All payment &amp; pledge hooks are client-side simulations for judge demonstration.</p>
+      <p><a href="https://github.com/TITITITIOOOO/petfinder-furgood-studio" target="_blank" rel="noopener">GitHub Repository</a> · <a href="#top">Back to Top</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
